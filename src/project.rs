@@ -46,6 +46,7 @@ pub enum ProjectId {
     Llvm,
     #[serde(rename = "binutils-gdb")]
     BinutilsGdb,
+    Cladefs,
 }
 
 impl ProjectId {
@@ -61,6 +62,7 @@ impl ProjectId {
             ProjectId::E2fsprogs => "e2fsprogs",
             ProjectId::Llvm => "llvm",
             ProjectId::BinutilsGdb => "binutils-gdb",
+            ProjectId::Cladefs => "cladefs",
         }
     }
 
@@ -75,6 +77,7 @@ impl ProjectId {
             ProjectId::E2fsprogs => "e2fsprogs",
             ProjectId::Llvm => "LLVM",
             ProjectId::BinutilsGdb => "binutils-gdb",
+            ProjectId::Cladefs => "CladeFS",
         }
     }
 
@@ -86,7 +89,7 @@ impl ProjectId {
             | ProjectId::Qemu
             | ProjectId::E2fsprogs
             | ProjectId::BinutilsGdb => "master",
-            ProjectId::Sashiko | ProjectId::Zephyr | ProjectId::Llvm => "main",
+            ProjectId::Sashiko | ProjectId::Zephyr | ProjectId::Llvm | ProjectId::Cladefs => "main",
         }
     }
 
@@ -118,6 +121,7 @@ impl ProjectId {
                     || url.contains("llvm.org/git/llvm")
             }
             ProjectId::BinutilsGdb => url.contains("binutils-gdb"),
+            ProjectId::Cladefs => url.contains("cladefs") || url.contains("fxdax"),
         }
     }
 
@@ -140,6 +144,7 @@ impl ProjectId {
             ProjectId::E2fsprogs => "e2fsprogs",
             ProjectId::Llvm => "llvm",
             ProjectId::BinutilsGdb => "binutils-gdb",
+            ProjectId::Cladefs => "cladefs",
         }
     }
 
@@ -156,7 +161,8 @@ impl ProjectId {
             | ProjectId::Zephyr
             | ProjectId::E2fsprogs
             | ProjectId::Llvm
-            | ProjectId::BinutilsGdb => false,
+            | ProjectId::BinutilsGdb
+            | ProjectId::Cladefs => false,
         }
     }
 
@@ -177,7 +183,8 @@ impl ProjectId {
             | ProjectId::Zephyr
             | ProjectId::E2fsprogs
             | ProjectId::Llvm
-            | ProjectId::BinutilsGdb => crate::authority::TrustedBots(&[]),
+            | ProjectId::BinutilsGdb
+            | ProjectId::Cladefs => crate::authority::TrustedBots(&[]),
         }
     }
 
@@ -193,6 +200,7 @@ impl ProjectId {
             ProjectId::E2fsprogs => "projects/e2fsprogs/mailing_lists.toml",
             ProjectId::Llvm => "projects/llvm/mailing_lists.toml",
             ProjectId::BinutilsGdb => "projects/binutils-gdb/mailing_lists.toml",
+            ProjectId::Cladefs => "projects/cladefs/mailing_lists.toml",
         }
     }
 
@@ -208,6 +216,7 @@ impl ProjectId {
             ProjectId::E2fsprogs => "projects/e2fsprogs/bugs_access.toml",
             ProjectId::Llvm => "projects/llvm/bugs_access.toml",
             ProjectId::BinutilsGdb => "projects/binutils-gdb/bugs_access.toml",
+            ProjectId::Cladefs => "projects/cladefs/bugs_access.toml",
         }
     }
 
@@ -250,6 +259,10 @@ impl ProjectId {
             ProjectId::BinutilsGdb => Upstream {
                 url: "https://sourceware.org/git/binutils-gdb.git",
                 seed: Seed::Mirror("https://github.com/gnutools/binutils-gdb.git"),
+            },
+            ProjectId::Cladefs => Upstream {
+                url: "https://github.com/semistrict/cladefs.git",
+                seed: Seed::None,
             },
         }
     }
@@ -300,6 +313,7 @@ impl FromStr for ProjectId {
             "e2fsprogs" => Ok(ProjectId::E2fsprogs),
             "llvm" => Ok(ProjectId::Llvm),
             "binutils-gdb" => Ok(ProjectId::BinutilsGdb),
+            "cladefs" => Ok(ProjectId::Cladefs),
             _ => Err(UnknownProject(s.to_string())),
         }
     }
@@ -342,6 +356,7 @@ impl ProjectId {
         ProjectId::E2fsprogs,
         ProjectId::Llvm,
         ProjectId::BinutilsGdb,
+        ProjectId::Cladefs,
     ];
 }
 
@@ -380,10 +395,11 @@ mod tests {
                 | ProjectId::Zephyr
                 | ProjectId::E2fsprogs
                 | ProjectId::Llvm
-                | ProjectId::BinutilsGdb => {}
+                | ProjectId::BinutilsGdb
+                | ProjectId::Cladefs => {}
             }
         }
-        assert_eq!(ProjectId::ALL.len(), 8);
+        assert_eq!(ProjectId::ALL.len(), 9);
     }
 
     #[test]
@@ -404,6 +420,7 @@ mod tests {
         assert_eq!(ProjectId::E2fsprogs.display_name(), "e2fsprogs");
         assert_eq!(ProjectId::Llvm.display_name(), "LLVM");
         assert_eq!(ProjectId::BinutilsGdb.display_name(), "binutils-gdb");
+        assert_eq!(ProjectId::Cladefs.display_name(), "CladeFS");
     }
 
     #[test]

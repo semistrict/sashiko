@@ -299,8 +299,11 @@ pub fn emit_notes_bundle(prefix: &str) {
     println!("cargo:rerun-if-changed=manifest.json");
     println!("cargo:rerun-if-changed=units");
 
-    let manifest_dir =
-        PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR must be set"));
+    let manifest_dir = env::var("SASHIKO_NOTES_DIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|_| {
+            PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR must be set"))
+        });
     let out_dir = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR must be set"));
 
     let files = collect_notes_files(&manifest_dir, prefix).unwrap_or_else(|e| {

@@ -954,7 +954,7 @@ fn release_tag_display_label(project: crate::project::ProjectId, tag: &str) -> O
                 || parse_three_part_version(rest).is_some_and(|(_, _, patch)| patch == "0");
             matches.then(|| tag.to_string())
         }
-        ProjectId::E2fsprogs => {
+        ProjectId::E2fsprogs | ProjectId::Cladefs => {
             let rest = tag.strip_prefix('v')?;
             let matches = is_two_part_version(rest) || parse_three_part_version(rest).is_some();
             matches.then(|| tag.to_string())

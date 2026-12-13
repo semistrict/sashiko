@@ -291,6 +291,8 @@ pub fn target_project_for_bug(settings: &Settings, bugid: &str) -> ProjectId {
         ProjectId::Llvm
     } else if lower.starts_with("binutils-gdb-") {
         ProjectId::BinutilsGdb
+    } else if lower.starts_with("cladefs-") {
+        ProjectId::Cladefs
     } else {
         settings.project.kind.unwrap_or_default()
     }

@@ -159,6 +159,15 @@ pub fn binutils_gdb_severity_guide() -> &'static str {
         .expect("binutils-gdb/severity.md must exist in prompt bundle")
 }
 
+/// Returns the compiled-in content of `cladefs/severity.md`.
+pub fn cladefs_severity_guide() -> &'static str {
+    PROMPT_BUNDLE_FILES
+        .iter()
+        .find(|(path, _)| *path == "cladefs/severity.md")
+        .and_then(|(_, bytes)| std::str::from_utf8(bytes).ok())
+        .expect("cladefs/severity.md must exist in prompt bundle")
+}
+
 /// Returns the compiled-in severity guide for `project`.
 pub fn severity_guide(project: ProjectId) -> &'static str {
     match project {
@@ -170,6 +179,7 @@ pub fn severity_guide(project: ProjectId) -> &'static str {
         ProjectId::E2fsprogs => e2fsprogs_severity_guide(),
         ProjectId::Llvm => llvm_severity_guide(),
         ProjectId::BinutilsGdb => binutils_gdb_severity_guide(),
+        ProjectId::Cladefs => cladefs_severity_guide(),
     }
 }
 

@@ -15,6 +15,7 @@
 use crate::project::ProjectId;
 
 pub mod binutils_gdb_patch_review;
+pub mod cladefs_patch_review;
 pub mod code_notes;
 pub mod design_assessment;
 pub mod e2fsprogs_patch_review;
@@ -46,6 +47,7 @@ pub fn stage_short_label(project: ProjectId, stage: &str) -> Option<&'static str
         ProjectId::E2fsprogs => e2fsprogs_patch_review::stage_short_label(stage),
         ProjectId::Llvm => llvm_patch_review::stage_short_label(stage),
         ProjectId::BinutilsGdb => binutils_gdb_patch_review::stage_short_label(stage),
+        ProjectId::Cladefs => cladefs_patch_review::stage_short_label(stage),
     }
 }
 
@@ -81,6 +83,10 @@ pub fn default_stage_count(project: ProjectId) -> usize {
         ProjectId::BinutilsGdb => {
             binutils_gdb_patch_review::ANALYSIS_STAGES.len()
                 + binutils_gdb_patch_review::CONSOLIDATION_STAGES.len()
+        }
+        ProjectId::Cladefs => {
+            cladefs_patch_review::ANALYSIS_STAGES.len()
+                + cladefs_patch_review::CONSOLIDATION_STAGES.len()
         }
     }
 }
@@ -140,6 +146,11 @@ pub fn planned_stages_from(project: ProjectId, stage_names: &[&'static str]) -> 
         ProjectId::BinutilsGdb => (
             binutils_gdb_patch_review::analysis_stage_by_name,
             binutils_gdb_patch_review::CONSOLIDATION_STAGES,
+            true,
+        ),
+        ProjectId::Cladefs => (
+            cladefs_patch_review::analysis_stage_by_name,
+            cladefs_patch_review::CONSOLIDATION_STAGES,
             true,
         ),
     };

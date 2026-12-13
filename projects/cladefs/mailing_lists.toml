@@ -1,0 +1,15 @@
+# Mailing list policy for --project cladefs.
+# CladeFS reviews run locally (sashiko review --project cladefs) or via CI;
+# defaults stay silent with no NNTP tracking or outbound email.
+
+[defaults]
+track = false
+reply_to = []
+positive_review = "none"
+mute_all = true
+cc = []
+embargo_hours = 0
+ignored_emails = []
+
+[defaults.related_preexisting]
+enabled = false

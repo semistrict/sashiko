@@ -1,0 +1,69 @@
+# Code notes profile for CladeFS.
+# Maps the CladeFS Rust workspace, guest kernel patches, Go clients, TLA+ specs,
+# and frozen formats into logical review components.
+
+[units]
+source = "component_map"
+
+[units.components]
+"cladefsd" = ["crates/cladefsd/", "crates/libcladefs/"]
+"cladefs-core" = ["crates/cladefs_core/", "crates/cladefs_config/", "crates/base32_id/", "crates/node_local/"]
+"cladefs-wire" = ["crates/cladefs_wire/", "crates/cladefs_proto/", "crates/gcs_proto/"]
+"bucket-cell" = ["crates/bucket_cell/", "crates/formats/", "crates/formats_macros/"]
+"local-cell" = ["crates/local_cell/", "crates/extent_frame/", "crates/block_device/"]
+"dax-virtio" = ["crates/virtio_extent/", "crates/extent_device/", "crates/unkernel_host/"]
+"frontends" = [
+    "crates/cladefs_gofer/",
+    "crates/cladefs_fs/",
+    "crates/cladefs_fskit/",
+    "crates/cladefs_9p_guest/",
+    "crates/cladefs_lisafs_guest/",
+    "crates/cladefs_nfs_guest/",
+]
+"vmm-machined" = [
+    "crates/libmachine/",
+    "crates/libmachine-firecracker/",
+    "crates/libmachine-agent/",
+    "crates/machined/",
+    "crates/machine_net/",
+]
+"kms-encryption" = ["crates/extent_keys/"]
+"sqlite-wasm" = [
+    "crates/sqlite_cladefs/",
+    "crates/sqlite_cladefs_ext/",
+    "crates/v8_wasm/",
+    "crates/gc_wasm/",
+]
+"testing-sim" = [
+    "crates/cladefs/",
+    "crates/host_fs/",
+    "crates/fault_injection/",
+]
+
+[languages]
+skip = [
+    "docs/",
+    "dead-ends/",
+    "formats/",
+    "profiles/",
+    "specs/",
+    "vendor/",
+    "gpl/unkernel/",
+    "scripts/tests/",
+]
+
+[languages.globs]
+rust = ["crates/**/src/**.rs"]
+other = ["gpl/patches/**.patch", "go/**.go"]
+
+[agenda]
+modules = ["universal", "lang/rust", "domain/cladefs"]
+
+[history]
+fix_patterns = ["^fix(\\([^)]+\\))?:", "board [0-9]+", "TASK-[0-9]+"]
+introducer_pattern = "^Fixes: ([0-9a-f]{8,})"
+max_cases = 60
+
+[limits]
+component_lines = 15000
+unit_note_bytes = 16384

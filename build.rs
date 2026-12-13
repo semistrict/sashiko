@@ -59,7 +59,14 @@ fn main() {
     println!("cargo:rustc-env=SASHIKO_VERSION_STRING={cli_version}");
 
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
-    let projects_dir = manifest_dir.join("projects");
+    let projects_dir = {
+        let direct = manifest_dir.join("projects");
+        if direct.is_dir() {
+            direct
+        } else {
+            manifest_dir.join("sashiko").join("projects")
+        }
+    };
     let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
     let generated = out_dir.join("prompts_generated.rs");
 
@@ -112,12 +119,25 @@ fn main() {
         "pub const PROMPT_BUNDLE_FILES: &[(&str, &[u8])] = &["
     )
     .unwrap();
-    for (relative, absolute) in files {
+    let prompts_out = out_dir.join("prompts");
+    for (relative, content) in &contents {
+        let dest = prompts_out.join(relative);
+        if let Some(parent) = dest.parent() {
+            fs::create_dir_all(parent).unwrap();
+        }
+        let needs_copy = match fs::read(&dest) {
+            Ok(existing) => existing != *content,
+            Err(_) => true,
+        };
+        if needs_copy {
+            fs::write(&dest, content).unwrap();
+        }
+    }
+    for (relative, _absolute) in files {
         writeln!(
             generated_bytes,
-            "    ({:?}, include_bytes!({:?})),",
-            relative,
-            absolute.display().to_string()
+            "    ({:?}, include_bytes!(concat!(env!(\"OUT_DIR\"), \"/prompts/\", {:?}))),",
+            relative, relative
         )
         .unwrap();
     }
